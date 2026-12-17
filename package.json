@@ -1,0 +1,50 @@
+{
+  "name": "dsh-orphan-cleaner",
+  "version": "0.2.0",
+  "description": "附件清道夫：找出删掉会话后落在附件库里的孤儿附件，搬进隔离夹，可还原、可清空。",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kevinxie024/dsh-orphan-cleaner.git"
+  },
+  "homepage": "https://github.com/Kevinxie024/dsh-orphan-cleaner#readme",
+  "bugs": {
+    "url": "https://github.com/Kevinxie024/dsh-orphan-cleaner/issues"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "main": "lib/host.js",
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./lib/client.js",
+    "./icon": "./assets/icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "package.json"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "icon": "assets/icon.svg"
+}

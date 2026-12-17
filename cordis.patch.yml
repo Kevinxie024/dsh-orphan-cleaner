@@ -1,0 +1,4 @@
+# 附件清道夫：只挂一条 host 插件；侧边栏与主面板由客户端插件注册。
+- insert:
+    - id: attachment-cleaner
+      name: dsh-orphan-cleaner

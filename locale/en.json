@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Attachment Cleaner",
+    "description": "Find attachments orphaned by deleted sessions, move them to a quarantine folder, and restore them anytime.",
+    "detail": "Scans session logs and old backups for attachment references, then lists files unused for more than 7 days. Moving is never deleting: quarantined files can be restored exactly, and only emptying the quarantine removes them."
+  }
+}
