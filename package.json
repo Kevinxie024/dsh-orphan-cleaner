@@ -1,7 +1,7 @@
 {
   "name": "dsh-orphan-cleaner",
-  "version": "0.2.0",
-  "description": "附件清道夫：找出删掉会话后落在附件库里的孤儿附件，搬进隔离夹，可还原、可清空。",
+  "version": "0.3.0",
+  "description": "附件清道夫：找出删掉会话后落在附件库里的孤儿图片和通用文件（PDF、Office、压缩包、安装包等），搬进隔离夹，可还原、可清空。",
   "type": "module",
   "license": "MIT",
   "repository": {
