@@ -1,4 +1,4 @@
-# 附件清道夫：只挂一条 host 插件；侧边栏与主面板由客户端插件注册。
+# 聊天附件清道夫（dsh-attachment-cleaner）：只挂一条 host 插件；侧边栏与主面板由客户端插件注册。
 - insert:
     - id: attachment-cleaner
-      name: dsh-orphan-cleaner
+      name: dsh-attachment-cleaner

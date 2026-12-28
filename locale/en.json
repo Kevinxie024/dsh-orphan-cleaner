@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Attachment Cleaner",
+    "title": "Chat Attachment Cleaner",
     "description": "Find attachments orphaned by deleted sessions, move them to a quarantine folder, and restore them anytime.",
     "detail": "Scans session logs and old backups for attachment references, then lists orphaned images and generic file attachments unused for more than 7 days, including PDFs, Office documents, archives, and installers. Moving is never deleting: quarantined items can be restored exactly, and only emptying the quarantine removes them. Workspace files and installed software are never touched."
   }

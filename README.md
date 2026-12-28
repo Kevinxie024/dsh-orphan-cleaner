@@ -1,4 +1,4 @@
-# 附件清道夫（dsh-orphan-cleaner）
+# 聊天附件清道夫（dsh-attachment-cleaner）
 
 DSH 插件：删工作区对话框时，DSH 会删会话记录，但**不会删附件库里的附件**。时间一长，附件库里堆的都是没人引用的“孤儿”。
 
@@ -10,10 +10,12 @@ DSH 插件：删工作区对话框时，DSH 会删会话记录，但**不会删�
 
 0.5.1 起同时兼容 DSH `0.3.x` 和 `0.4.x`（含 `0.4.0-rc.1`），并自动识别新版 v3 `workspace.json` 的工作区目录记录。
 
+0.5.2 起包名改为 `dsh-attachment-cleaner`（中文显示名「聊天附件清道夫」），发布到 npm 并更新插件市场条目，避免与清理孤儿进程的旧名插件 `zhangkaiqiu/dsh-orphan-cleaner` 混淆；支持在插件市场一键安装与在线更新。
+
 ## 能做什么
 
 - 覆盖两类附件：**图片**；以及**通用文件附件**——PDF、Word、WPS、Excel、PPT、文本、压缩包、安装包、音视频等，只要是拖进对话、存进 DSH 附件库的文件都算（DSH 对通用文件不限制类型，按字节原样保存）。
-- 侧边栏入口「附件清道夫」，主面板里看图片缩略图或文件类型图标，**按大小/时间排序、按文件名/hash/格式搜索、按“图片 / 文件”筛选**。
+- 侧边栏入口「聊天附件清道夫」，主面板里看图片缩略图或文件类型图标，**按大小/时间排序、按文件名/hash/格式搜索、按“图片 / 文件”筛选**。
 - 扫描两处引用：`~/.dsh/sessions` 的会话记录，以及 `~/.dsh/backups` 和会话工作区的 `_backups`。
 - 只把**没有任何引用、且超过 7 天**的附件列为可移走；7 天内的标「保护期」，不让动。
 - 备份里还在引用的附件（旧会话可能还要看）会跳过，不搬。
@@ -76,51 +78,52 @@ DSH 插件：删工作区对话框时，DSH 会删会话记录，但**不会删�
 
 ## 安装
 
-> **重要提醒（防装错同名包）**：公共市场目录（dshmarket）里目前有一个**同名但完全无关**的插件 `zhangkaiqiu/dsh-orphan-cleaner`（那个是用来结束孤儿进程树的，不是本插件）。**请不要在 dshmarket 里只搜名字直接点安装**。本插件请认准仓库作者 `Kevinxie024`，按下面的**仓库地址**安装。
+### 方式一：插件市场一键安装（推荐，不用装 git，可在线更新）
 
-### 方式一：用 `.tgz` 离线安装包安装（最稳首选：不联网、不需要装 git）
+1. 打开 DSH 的 **插件市场**（`dshmarket`）→ **发现**，搜索 **`dsh-attachment-cleaner`** 或 **`聊天附件清道夫`**。
+2. 认准作者 **`Kevinxie024`**（显示为 `Kevinxie024/dsh-attachment-cleaner`，npm 包名 `dsh-attachment-cleaner`），点 **安装** → 完成后启用即可。
+3. 也可以在 **插件 → 添加插件** 的「包名或地址」里直接输入 npm 包名并安装：
 
-家里电脑、新电脑、内网电脑都推荐这种方式，已经用桌面版自带 `pnpm` 实测安装通过（不到 1 秒完成）。
-
-1. 准备文件 `dsh-orphan-cleaner-0.5.1.tgz`（仓库名 `附件清道夫-v0.5.1-安装包.tgz` 是同一个文件；来源任选其一）：
-   - GitHub [Releases](https://github.com/Kevinxie024/dsh-orphan-cleaner/releases/tag/v0.5.1) 页面的 Assets 里下载 `dsh-orphan-cleaner-0.5.1.tgz`（若 Release 附件 CDN 在你的网络下被重置，改用方式二的源码 zip，或直接让别人把这个 72 KB 的 `.tgz` 用微信/U盘发给你）。
-2. 把 `.tgz` 放到一个好找的位置，**不用解压**。比如放在 `D:\附件清道夫-v0.5.1-安装包.tgz`。
-3. 装法二选一：
-   - **直接叫 DSH 里的 AI 助手装（最省事）**：在 DSH 对话框里说「帮我安装 `D:\附件清道夫-v0.5.1-安装包.tgz` 这个插件包」，它会调用官方插件管理工具安装并启用。
-   - **自己动手点界面**：打开 DSH **左侧边栏的「插件」**（或 **设置 → 插件管理**）→ 点右上角 **「添加插件」**（若弹菜单选 **「安装第三方插件」**）→ 在 **「包名或地址」** 粘贴 `.tgz` 的完整路径（如 `D:\附件清道夫-v0.5.1-安装包.tgz`）→ 点 **「安装」** → 完成后点 **「立即启用」**。
-4. 装好后文件已复制进 profile 的 `node_modules`，原 `.tgz` 文件移动或删除都不影响使用。左侧边栏会出现「附件清道夫」（若折叠在「更多」里，点开即可固定）。
-
-### 方式二：下载源码 zip 解压后按本地目录安装（不用 git，但文件夹要留着）
-
-1. 浏览器打开并下载（走 GitHub 源码域名，不跳 Release 资产 CDN）：
-   `https://github.com/Kevinxie024/dsh-orphan-cleaner/archive/refs/heads/main.zip`
-2. 解压到一个**打算长期保留**的位置，例如 `D:\dsh-orphan-cleaner`。解压后确认你填的那一层文件夹里**直接就有 `package.json`**（不要多套一层 `main` 外层目录）。
-3. 打开 **插件 → 添加插件**，在「包名或地址」粘贴这个文件夹的完整路径（例如 `D:\dsh-orphan-cleaner\dsh-orphan-cleaner-main`），点 **「安装」→「立即启用」**。
-
-> 注意：本地目录安装属于 `link:`（软链接）方式，**解压出来的文件夹之后不能删、不能移动**，删了插件会失效。另外官方安装框只认 `.tgz/.tar.gz` 压缩包，不直接认 `.zip`，所以 `.zip` 必须先解压。
-
-### 方式三：按 GitHub 仓库地址在线安装（仅适合电脑已装 Git 的情况）
-
-前提：电脑**已安装 Git 并在 PATH 里可用**，且能正常访问 GitHub。因为 DSH 底层解析 Git 依赖时会调用系统的 `git ls-remote`，没装 git 的电脑会报 `git ls-remote failed / spawn git ENOENT`。
-
-1. **插件 → 添加插件**，在「包名或地址」粘贴：
    ```text
-   https://github.com/Kevinxie024/dsh-orphan-cleaner
+   dsh-attachment-cleaner
    ```
-2. 点 **「安装」→「立即启用」**。
 
-> 再次提醒：DSH 桌面版（`desktop` profile）**不支持** `dsh plugin --profile desktop add ...` 命令行（该命令仅适用于 Web 版）。Web 版 profile 可用：
-> ```text
-> dsh plugin --profile web add github:Kevinxie024/dsh-orphan-cleaner
-> ```
+   这条路径直接从 npm 源下载安装包（国内自动走 npm 镜像），**不调用 `git`，电脑没装 git 也能装**。官方「发现」页收录后，同样可以直接搜到安装。
 
-安装后 Host 端与客户端在同一个 bundle 里，不需要额外装服务。
+> 防装错提醒：市场里另有一个叫 `zhangkaiqiu/dsh-orphan-cleaner` 的插件，那是**结束孤儿进程**的工具，不是本插件。本插件认准包名 **`dsh-attachment-cleaner`**、作者 **`Kevinxie024`**。
+
+### 方式二：用 `.tgz` 离线安装包安装（不联网、不装 git）
+
+适合内网或离线电脑：
+
+1. 在 GitHub [Releases](https://github.com/Kevinxie024/dsh-attachment-cleaner/releases) 下载 `dsh-attachment-cleaner-0.5.2.tgz`（或 npm 包地址 `https://registry.npmjs.org/dsh-attachment-cleaner/-/dsh-attachment-cleaner-0.5.2.tgz`）。
+2. 把 `.tgz` 放到一个好找的位置，**不用解压**。例如 `D:\dsh-attachment-cleaner-0.5.2.tgz`。
+3. 二选一安装：
+   - **叫 DSH 里的 AI 助手装**：在对话框说「帮我安装 `D:\dsh-attachment-cleaner-0.5.2.tgz` 这个插件包」。
+   - **手动点界面**：**插件 → 添加插件**（或 **设置 → 插件管理 → 添加插件**）→ 在「包名或地址」粘贴 `.tgz` 完整路径 → **安装** → **立即启用**。
+
+> 官方「添加插件」只认 `.tgz/.tar.gz`，不直接吃 `.zip`；装好后插件文件已复制进 profile，原 `.tgz` 可以删掉。
+
+### 方式三：本地源码目录安装（开发者调试用）
+
+从 GitHub 下载源码 zip（`https://github.com/Kevinxie024/dsh-attachment-cleaner/archive/refs/heads/main.zip`）解压到一个长期保留的文件夹，在 **插件 → 添加插件** 里填该文件夹完整路径安装。此方式为 `link:` 软链接，文件夹之后不能移动或删除。
+
+## 从旧版 `dsh-orphan-cleaner` 迁移
+
+如果你之前通过 GitHub 地址或 `.tgz` 装过旧包 `dsh-orphan-cleaner`（0.5.1 及更早）：
+
+1. 在 **插件 → 已安装** 里找到旧的 **附件清道夫 / `dsh-orphan-cleaner`**，点 **卸载**。卸载只移除插件代码和开关，**不会删你的聊天记录、附件库、隔离夹里的文件**。
+2. 按上面的「方式一」安装新版 **`dsh-attachment-cleaner`**（**聊天附件清道夫**）。
+3. **新旧两版不要同时启用**（两者内部使用同一个 loader 挂载位 `attachment-cleaner`，先卸旧再装新最稳妥）。
+4. 数据自动继承，不会丢：
+   - 隔离夹目录不变：`~/.dsh/.attachment-quarantine/`
+   - 工作区巡检标记记录不变：`~/.dsh/dsh-orphan-cleaner/workspace-decisions.json`
 
 ## 更新
 
-- **按 `.tgz` / Git 仓库 / 本地目录安装的用户**：DSH 官方插件页对非 npm 源插件不自动提示新版；以后出新版时，先在 **插件 → 已安装 → 附件清道夫** 里点 **「卸载」**（卸载只移除插件本体和开关配置，**不会删除你的会话记录、附件库和隔离夹**），再用上面的方式装一次新版即可。
-- **本仓库本地开发模式（`link:` 挂载源码目录）**：代码改动直接生效，重载界面即可，无需经过插件市场。
-
+- **通过插件市场 / npm 包名安装的用户**：可以直接在 **插件市场 → 已安装 → 更新检查**（或 `dshmarket` 的「已安装」页）点 **检查更新 / 更新** 一键升级，**不需要卸载重装，也不用装 git**。
+- 国内若市场提示源连接慢，可在市场设置里切换 npm 镜像源（如 `npmmirror`）。
+- **通过 `.tgz` 离线包或本地目录安装的用户**：下载新版 `.tgz` 覆盖重装，或到插件页卸载后重新安装即可（同样不会动隔离夹和标记记录）。
 ## 兼容性
 
 - 0.3.0 起适配 DSH 0.3.x；0.5.1 起同时兼容 DSH 0.4.x（`engines.dsh` 为 `^0.3.0-rc.3 || >=0.4.0-rc.1 <0.5.0`），并同时识别 `workspace.json` 版本 2（`path`）与版本 3（`environments[].resources`）的工作区目录记录，支持一个工作区挂多个目录。
@@ -130,6 +133,7 @@ DSH 插件：删工作区对话框时，DSH 会删会话记录，但**不会删�
 
 ## 更新记录
 
+- **0.5.2**：包名由 `dsh-orphan-cleaner` 更名为 `dsh-attachment-cleaner`（中文显示名「聊天附件清道夫」，英文 `Chat Attachment Cleaner`），发布到 npm 并更新插件市场条目，避免与进程清理类同名包混淆；侧边栏名称、图标标识、HTTP 接口前缀（改为 `/dsh-attachment-cleaner`）与包名同步，隔离夹与工作区标记记录目录保持不变，老用户数据无感继承；补充市场一键安装、在线更新与旧版迁移文档。
 - **0.5.1**：兼容 DSH 0.4.x：放宽 `engines.dsh` 版本范围到 0.3.x 与 0.4.x；工作区巡检读取 `storages/workspace.json` 时同时支持 0.3 的 `tables.workspaces[].path` 和 0.4 的 `defaultEnvironmentId` → `tables.environments[].resources`（一个工作区多个目录会全部列出，重名目录带目录名区分，重复目录自动去重）。发布说明：提供标准 `.tgz` 离线安装包，更正安装文档（桌面版用「插件 → 添加插件」，不直接吃 `.zip` 与 `--profile desktop`）。
 - **0.5.0**：工作区巡检从「只看名字、只给简单建议」升级成「看一眼里面装的是啥再给建议」：本地分析目录扩展名构成、代码/脚本数、Office/PDF/CAD 文档数、运行库占比、子目录构成，并与工作区内的原版压缩包和「交付」目录成品名对照；给出「建议删除 / 看一眼再定 / 建议保留」三档建议、人话结论与多条理由，新增「里面有啥」展开详情、「软件建议」独立筛选排和「软件建议优先」排序；备份仍默认建议保留但绝不拦主人的标记，删除依旧必须主人亲手标记并二次确认。兼容 DSH 0.3.0-rc.5。
 - **0.4.1**：附件列表与工作区巡检的排序都细分为四项：大小从大到小、大小从小到大、日期从近到远、日期从远到近；修复真实桌面端里工作区「送进回收站」提示系统回收站不可用的问题（Electron 接口不可用时改走 Windows 系统自带的回收站兜底）。
@@ -143,7 +147,7 @@ DSH 插件：删工作区对话框时，DSH 会删会话记录，但**不会删�
 ```text
 lib/engine.js   扫描、隔离、还原、清空（纯 Node，可以单独跑）
 lib/workspace.js 工作区巡检、决策持久化、回收站移动（纯 Node，可以单独跑）
-lib/host.js     挂在 /dsh-orphan-cleaner 下的 HTTP 接口
+lib/host.js     挂在 /dsh-attachment-cleaner 下的 HTTP 接口
 lib/client.js   侧边栏图标 + 主面板页面（React，无构建步骤）
 ```
 

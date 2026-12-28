@@ -1,16 +1,16 @@
 {
-  "name": "dsh-orphan-cleaner",
-  "version": "0.5.1",
-  "description": "附件清道夫：找出删掉会话后落在附件库里的孤儿图片和通用文件（PDF、Office、压缩包、安装包等），搬进隔离夹，可还原、可清空；工作区巡检会本地看目录里装的是源码、文档还是运行库，给出「建议删除 / 看一眼再定 / 建议保留」，手动确认后才送系统回收站。",
+  "name": "dsh-attachment-cleaner",
+  "version": "0.5.2",
+  "description": "聊天附件清道夫：找出删掉会话后落在附件库里的孤儿图片和通用文件（PDF、Office、压缩包、安装包等），搬进隔离夹，可还原、可清空；另带只读的工作区巡检，给出「建议删除 / 看一眼再定 / 建议保留」，由你标记并二次确认后才送进 Windows 系统回收站。",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kevinxie024/dsh-orphan-cleaner.git"
+    "url": "git+https://github.com/Kevinxie024/dsh-attachment-cleaner.git"
   },
-  "homepage": "https://github.com/Kevinxie024/dsh-orphan-cleaner#readme",
+  "homepage": "https://github.com/Kevinxie024/dsh-attachment-cleaner#readme",
   "bugs": {
-    "url": "https://github.com/Kevinxie024/dsh-orphan-cleaner/issues"
+    "url": "https://github.com/Kevinxie024/dsh-attachment-cleaner/issues"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
@@ -46,5 +46,15 @@
       ]
     }
   },
-  "icon": "assets/icon.svg"
+  "icon": "assets/icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "attachment-cleaner",
+    "attachments",
+    "orphan-files",
+    "quarantine",
+    "workspace-cleaner"
+  ]
 }
