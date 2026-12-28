@@ -78,36 +78,47 @@ DSH 插件：删工作区对话框时，DSH 会删会话记录，但**不会删�
 
 > **重要提醒（防装错同名包）**：公共市场目录（dshmarket）里目前有一个**同名但完全无关**的插件 `zhangkaiqiu/dsh-orphan-cleaner`（那个是用来结束孤儿进程树的，不是本插件）。**请不要在 dshmarket 里只搜名字直接点安装**。本插件请认准仓库作者 `Kevinxie024`，按下面的**仓库地址**安装。
 
-### 方式一：在 DSH 界面里按仓库地址安装（推荐，新电脑首选）
+### 方式一：用 `.tgz` 离线安装包安装（最稳首选：不联网、不需要装 git）
 
-1. 打开 DSH 的 **设置 → 插件**（或侧边栏「插件市场」页面里的「安装 / 添加插件 → 按链接 / GitHub 仓库安装」入口）。
-2. 粘贴下面这个完整地址并确认：
+家里电脑、新电脑、内网电脑都推荐这种方式，已经用桌面版自带 `pnpm` 实测安装通过（不到 1 秒完成）。
 
+1. 准备文件 `dsh-orphan-cleaner-0.5.1.tgz`（仓库名 `附件清道夫-v0.5.1-安装包.tgz` 是同一个文件；来源任选其一）：
+   - GitHub [Releases](https://github.com/Kevinxie024/dsh-orphan-cleaner/releases/tag/v0.5.1) 页面的 Assets 里下载 `dsh-orphan-cleaner-0.5.1.tgz`（若 Release 附件 CDN 在你的网络下被重置，改用方式二的源码 zip，或直接让别人把这个 72 KB 的 `.tgz` 用微信/U盘发给你）。
+2. 把 `.tgz` 放到一个好找的位置，**不用解压**。比如放在 `D:\附件清道夫-v0.5.1-安装包.tgz`。
+3. 装法二选一：
+   - **直接叫 DSH 里的 AI 助手装（最省事）**：在 DSH 对话框里说「帮我安装 `D:\附件清道夫-v0.5.1-安装包.tgz` 这个插件包」，它会调用官方插件管理工具安装并启用。
+   - **自己动手点界面**：打开 DSH **左侧边栏的「插件」**（或 **设置 → 插件管理**）→ 点右上角 **「添加插件」**（若弹菜单选 **「安装第三方插件」**）→ 在 **「包名或地址」** 粘贴 `.tgz` 的完整路径（如 `D:\附件清道夫-v0.5.1-安装包.tgz`）→ 点 **「安装」** → 完成后点 **「立即启用」**。
+4. 装好后文件已复制进 profile 的 `node_modules`，原 `.tgz` 文件移动或删除都不影响使用。左侧边栏会出现「附件清道夫」（若折叠在「更多」里，点开即可固定）。
+
+### 方式二：下载源码 zip 解压后按本地目录安装（不用 git，但文件夹要留着）
+
+1. 浏览器打开并下载（走 GitHub 源码域名，不跳 Release 资产 CDN）：
+   `https://github.com/Kevinxie024/dsh-orphan-cleaner/archive/refs/heads/main.zip`
+2. 解压到一个**打算长期保留**的位置，例如 `D:\dsh-orphan-cleaner`。解压后确认你填的那一层文件夹里**直接就有 `package.json`**（不要多套一层 `main` 外层目录）。
+3. 打开 **插件 → 添加插件**，在「包名或地址」粘贴这个文件夹的完整路径（例如 `D:\dsh-orphan-cleaner\dsh-orphan-cleaner-main`），点 **「安装」→「立即启用」**。
+
+> 注意：本地目录安装属于 `link:`（软链接）方式，**解压出来的文件夹之后不能删、不能移动**，删了插件会失效。另外官方安装框只认 `.tgz/.tar.gz` 压缩包，不直接认 `.zip`，所以 `.zip` 必须先解压。
+
+### 方式三：按 GitHub 仓库地址在线安装（仅适合电脑已装 Git 的情况）
+
+前提：电脑**已安装 Git 并在 PATH 里可用**，且能正常访问 GitHub。因为 DSH 底层解析 Git 依赖时会调用系统的 `git ls-remote`，没装 git 的电脑会报 `git ls-remote failed / spawn git ENOENT`。
+
+1. **插件 → 添加插件**，在「包名或地址」粘贴：
    ```text
    https://github.com/Kevinxie024/dsh-orphan-cleaner
    ```
+2. 点 **「安装」→「立即启用」**。
 
-3. 安装完成后重启或重载 DSH 界面，左侧边栏会出现「附件清道夫」（可能在「更多」里，可固定）。
-
-### 方式二：命令行安装
-
-桌面版 profile（`desktop`）：
-
-```text
-dsh plugin --profile desktop add github:Kevinxie024/dsh-orphan-cleaner
-```
-
-Web 版 profile（`web`）把 `--profile desktop` 换成 `--profile web` 即可。
-
-### 方式三：下载 Release 压缩包安装
-
-到 [GitHub Releases](https://github.com/Kevinxie024/dsh-orphan-cleaner/releases) 下载对应版本的 `dsh-orphan-cleaner-<版本>.zip`，在 DSH 插件安装页选择从本地压缩包安装（或解压后用本地路径安装）。
+> 再次提醒：DSH 桌面版（`desktop` profile）**不支持** `dsh plugin --profile desktop add ...` 命令行（该命令仅适用于 Web 版）。Web 版 profile 可用：
+> ```text
+> dsh plugin --profile web add github:Kevinxie024/dsh-orphan-cleaner
+> ```
 
 安装后 Host 端与客户端在同一个 bundle 里，不需要额外装服务。
 
 ## 更新
 
-- 按仓库地址安装的用户：之后在本仓库发布新版本后，可在 DSH 插件页对本插件点「更新」，或卸载后重新按上面的仓库地址安装一次（`main` 分支始终为最新版本）。
+- **按 `.tgz` / Git 仓库 / 本地目录安装的用户**：DSH 官方插件页对非 npm 源插件不自动提示新版；以后出新版时，先在 **插件 → 已安装 → 附件清道夫** 里点 **「卸载」**（卸载只移除插件本体和开关配置，**不会删除你的会话记录、附件库和隔离夹**），再用上面的方式装一次新版即可。
 - **本仓库本地开发模式（`link:` 挂载源码目录）**：代码改动直接生效，重载界面即可，无需经过插件市场。
 
 ## 兼容性
@@ -119,7 +130,7 @@ Web 版 profile（`web`）把 `--profile desktop` 换成 `--profile web` 即可�
 
 ## 更新记录
 
-- **0.5.1**：兼容 DSH 0.4.x：放宽 `engines.dsh` 版本范围到 0.3.x 与 0.4.x；工作区巡检读取 `storages/workspace.json` 时同时支持 0.3 的 `tables.workspaces[].path` 和 0.4 的 `defaultEnvironmentId` → `tables.environments[].resources`（一个工作区多个目录会全部列出，重名目录带目录名区分，重复目录自动去重）。
+- **0.5.1**：兼容 DSH 0.4.x：放宽 `engines.dsh` 版本范围到 0.3.x 与 0.4.x；工作区巡检读取 `storages/workspace.json` 时同时支持 0.3 的 `tables.workspaces[].path` 和 0.4 的 `defaultEnvironmentId` → `tables.environments[].resources`（一个工作区多个目录会全部列出，重名目录带目录名区分，重复目录自动去重）。发布说明：提供标准 `.tgz` 离线安装包，更正安装文档（桌面版用「插件 → 添加插件」，不直接吃 `.zip` 与 `--profile desktop`）。
 - **0.5.0**：工作区巡检从「只看名字、只给简单建议」升级成「看一眼里面装的是啥再给建议」：本地分析目录扩展名构成、代码/脚本数、Office/PDF/CAD 文档数、运行库占比、子目录构成，并与工作区内的原版压缩包和「交付」目录成品名对照；给出「建议删除 / 看一眼再定 / 建议保留」三档建议、人话结论与多条理由，新增「里面有啥」展开详情、「软件建议」独立筛选排和「软件建议优先」排序；备份仍默认建议保留但绝不拦主人的标记，删除依旧必须主人亲手标记并二次确认。兼容 DSH 0.3.0-rc.5。
 - **0.4.1**：附件列表与工作区巡检的排序都细分为四项：大小从大到小、大小从小到大、日期从近到远、日期从远到近；修复真实桌面端里工作区「送进回收站」提示系统回收站不可用的问题（Electron 接口不可用时改走 Windows 系统自带的回收站兜底）。
 - **0.4.0**：新增「工作区巡检」标签页：只读盘点 DSH 工作区里的临时/缓存/构建中间产物/日志/备份候选；逐项标「保留 / 可删除」，默认保留备份；二次确认 + 重新核对指纹后把标了可删除的项送进 Windows 系统回收站；支持搜索、类别筛选、排序、在资源管理器打开位置。
